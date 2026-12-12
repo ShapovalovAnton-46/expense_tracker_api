@@ -1,0 +1,20 @@
+info:
+  name: Delete Record
+  type: http
+  seq: 11
+http:
+  method: DELETE
+  url: '{{baseUrl}}/record/{{recordId}}'
+  headers:
+  - name: Accept
+    value: application/json
+  body:
+    type: none
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+runtime:
+  scripts:
+  - type: tests
+    code: "\ntest(\"record deleted\", function() {\n  expect(res.status).to.equal(204);\n});\n"

@@ -1,0 +1,5 @@
+opencollection: 1.0.0
+
+info:
+  name: Expense Tracker API
+  summary: In-memory REST API for tracking expenses

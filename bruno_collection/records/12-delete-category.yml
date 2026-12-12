@@ -1,0 +1,20 @@
+info:
+  name: Delete Category
+  type: http
+  seq: 12
+http:
+  method: DELETE
+  url: '{{baseUrl}}/category/{{categoryId}}'
+  headers:
+  - name: Accept
+    value: application/json
+  body:
+    type: none
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+runtime:
+  scripts:
+  - type: tests
+    code: "\ntest(\"category deleted\", function() {\n  expect(res.status).to.equal(204);\n});\n"

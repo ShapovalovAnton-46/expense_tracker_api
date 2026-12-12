@@ -1,0 +1,3 @@
+variables:
+  - name: baseUrl
+    value: https://your-deployed-api.example.com

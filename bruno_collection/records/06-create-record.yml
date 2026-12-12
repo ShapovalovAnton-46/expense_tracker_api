@@ -1,0 +1,23 @@
+info:
+  name: Create Record
+  type: http
+  seq: 6
+http:
+  method: POST
+  url: '{{baseUrl}}/record'
+  headers:
+  - name: Accept
+    value: application/json
+  body:
+    type: json
+    data: "{\n  \"user_id\": \"{{userId}}\",\n  \"category_id\": \"{{categoryId}}\",\n  \"amount\": \"\
+      125.50\"\n}"
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+runtime:
+  scripts:
+  - type: tests
+    code: "\ntest(\"record created\", function() {\n  expect(res.status).to.equal(201);\n  expect(res.body).to.have.property(\"\
+      created_at\");\n  bru.setVar(\"recordId\", String(res.body.id));\n});\n"

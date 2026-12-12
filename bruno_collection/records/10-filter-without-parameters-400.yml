@@ -1,0 +1,22 @@
+info:
+  name: Filter Without Parameters (400)
+  type: http
+  seq: 10
+http:
+  method: GET
+  url: '{{baseUrl}}/record'
+  headers:
+  - name: Accept
+    value: application/json
+  body:
+    type: none
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+runtime:
+  scripts:
+  - type: tests
+    code: "\ntest(\"missing filters return HTTP 400\", function() {\n  expect(res.status).to.equal(400);\n\
+      \  expect(res.body.detail.error).to.equal(\"invalid_request\");\n  expect(res.body.detail.message).to.equal(\"\
+      At least one query parameter ('user_id' or 'category_id') is required for filtration\");\n});\n"
